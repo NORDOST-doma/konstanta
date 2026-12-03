@@ -1161,6 +1161,30 @@ async function initContactForm() {
 
 async function boot() {
   initDynamicHeader();
+
+  if (document.querySelector('.admin-shell')) {
+    const ADMIN_PASSWORD = 'konstanta2026';
+    const authKey = 'konstanta_admin_auth';
+    let isAuthed = false;
+    try {
+      if (sessionStorage.getItem(authKey) === 'true') {
+        isAuthed = true;
+      }
+    } catch (e) {}
+
+    if (!isAuthed) {
+      const entered = prompt('Введите пароль администратора для доступа к панели управления:');
+      if (entered === ADMIN_PASSWORD) {
+        try { sessionStorage.setItem(authKey, 'true'); } catch (e) {}
+        isAuthed = true;
+      } else {
+        alert('Неверный пароль. Доступ ограничен.');
+        window.location.href = 'index.html';
+        return;
+      }
+    }
+  }
+
   const content = await fetchContent();
   const data = content || window.__staticContent;
   window.__siteData = data;
