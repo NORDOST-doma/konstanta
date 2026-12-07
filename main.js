@@ -1163,7 +1163,7 @@ async function boot() {
   initDynamicHeader();
 
   if (document.querySelector('.admin-shell')) {
-    const ADMIN_PASSWORD = 'konstanta2026';
+    const ADMIN_PASSWORD = 'zEbqnmkJzMMGukJv';
     const authKey = 'konstanta_admin_auth';
     let isAuthed = false;
     try {
